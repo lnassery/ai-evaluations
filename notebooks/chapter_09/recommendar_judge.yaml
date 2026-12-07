@@ -1,0 +1,30 @@
+name: recommender_judge
+chapter: 9
+section: "Version 1: Initial prompt (unstructured and underspecified)"
+version: 1
+description: >
+  The starting point for judging a movie recommender. This version is
+  intentionally weak: no explicit criteria, no scoring scale, and no output
+  format. It's here so you can compare it against versions 2 and 3.
+
+variables:
+  - user_history   # list of movies the user watched, e.g. ["Inception", "Interstellar"]
+  - model_recs     # list of movies the model recommended
+
+system: ""
+
+user: |
+  You are reviewing the recommendations made by a movie recommendation system.
+  Given the user's viewing history and the list of recommended movies, judge how good these recommendations are.
+  Explain your reasoning.
+
+  User History: {{user_history}}
+  Model Recommendations: {{model_recs}}
+
+changes_from_previous: "First version."
+
+known_issues:
+  - No evaluation criteria, so the judge decides for itself what "good" means.
+  - No scoring scale, so scores like "7/10, maybe 8" are common.
+  - Free-text output that can't be parsed programmatically.
+  - Scores can change a lot between reruns.

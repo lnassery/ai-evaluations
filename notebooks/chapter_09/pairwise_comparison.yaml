@@ -1,0 +1,47 @@
+name: pairwise_comparison
+chapter: 9
+section: "9.5.1 Defining the judging task"
+version: 1
+description: >
+  Compares two model-generated responses to the same input on accuracy,
+  relevance, and clarity, then picks an overall winner. The judge writes its
+  reasoning before each verdict.
+
+variables:
+  - task_name      # short description of what's being evaluated, e.g. "customer support answers"
+  - user_query     # the original input both responses were generated for
+  - response_a     # the first response
+  - response_b     # the second response
+
+system: |
+  You are an impartial evaluator assessing model-generated responses for {{task_name}}.
+  You do not favor either response based on length or style, only on the criteria below.
+
+user: |
+  You will compare two responses to the following input:
+
+  Input: {{user_query}}
+  Response A: {{response_a}}
+  Response B: {{response_b}}
+
+  Evaluate both responses on each criterion below, in order:
+  1. Accuracy: Is the information correct and grounded in the input?
+  2. Relevance: Does the response directly address what was asked?
+  3. Clarity: Is it easy to understand without unnecessary complexity?
+
+  Instructions:
+  - For each criterion, write your reasoning first, then pick a winner.
+  - Each "winner" must be exactly one of: "A", "B", or "tie".
+  - Do not let your preference on one criterion override the others.
+  - Return only valid JSON in the format below, with no extra text.
+
+  {
+    "accuracy": {"reason": "...", "winner": "A"},
+    "relevance": {"reason": "...", "winner": "B"},
+    "clarity": {"reason": "...", "winner": "tie"},
+    "overall": {"justification": "...", "winner": "A"}
+  }
+
+notes: >
+  To check for position bias, run each comparison twice with response_a and
+  response_b swapped (see section 10.4.3 in chapter 10).

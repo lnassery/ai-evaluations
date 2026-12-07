@@ -1,0 +1,43 @@
+name: recommender_judge_v2
+chapter: 9
+section: "Version 2: Structured and calibrated prompt (improved reproducibility)"
+version: 2
+description: >
+  Adds a clear role, three named criteria, a 1-5 scale, and a fixed JSON
+  output so results can be parsed and aggregated.
+
+variables:
+  - user_history   # list of movies the user watched
+  - model_recs     # the model's top-5 recommended movies
+
+system: |
+  You are an impartial evaluator assessing a movie recommendation model.
+  Your task is to rate the quality of the recommendations using clear, repeatable criteria.
+
+user: |
+  Given the user's viewing history and the model's top-5 recommended movies, evaluate them across three dimensions:
+  1. Relevance: How well the recommendations match the user's interests.
+  2. Diversity: How varied the recommendations are in genre, year, or theme.
+  3. Discovery: Whether the recommendations include items that are new or unexpected but still relevant.
+
+  User History: {{user_history}}
+  Model Recommendations: {{model_recs}}
+
+  Instructions:
+  - Provide a short explanation (1-2 sentences) per dimension.
+  - Then assign each dimension a score from 1 to 5.
+  - Conclude with an overall score (1-5).
+  - Return only valid JSON in the format below, with no extra text.
+
+  {
+    "relevance": {"justification": "Movies match prior genres well.", "score": 4},
+    "diversity": {"justification": "Mostly action titles, little variety.", "score": 3},
+    "discovery": {"justification": "Introduces lesser-known directors.", "score": 5},
+    "overall": 4
+  }
+
+changes_from_previous:
+  - Framed the task explicitly, so the judge knows it's evaluating a recommender.
+  - Listed the criteria in a fixed order to reduce drift.
+  - Added a 1-5 scale and a JSON output format.
+  - Justification comes before score, so the judge reasons before deciding.

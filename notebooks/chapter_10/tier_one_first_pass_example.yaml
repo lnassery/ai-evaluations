@@ -1,0 +1,35 @@
+name: tier_one_first_pass_example
+description: >
+  A cheap first-pass judge in a tiered setup. It returns only a score and a
+  confidence label. Deciding whether to escalate to a stronger judge or a
+  human happens in your pipeline code, not in the prompt.
+
+variables:
+  - user_query       # the original input
+  - response         # the response being judged
+  - source_context   # source material the response should be supported by
+
+system: |
+  You are a first-pass evaluator scoring responses for factual accuracy
+  on a 1-5 scale.
+
+user: |
+  Input: {{user_query}}
+  Response: {{response}}
+  Source context: {{source_context}}
+
+  Instructions:
+  - Score the response from 1 (unsupported) to 5 (fully supported).
+  - Report your confidence in this score as "high", "medium", or "low".
+
+  Output strictly as JSON, where "score" is a whole number from 1 to 5:
+  {
+    "score": 3,
+    "confidence": "medium"
+  }
+
+notes: >
+  The escalation rule (for example, escalate when confidence is "low" or the
+  score is a borderline 3) lives in your code. Also send a small random sample
+  of high-confidence verdicts to a stronger judge or a human, since a judge
+  can be confidently wrong.

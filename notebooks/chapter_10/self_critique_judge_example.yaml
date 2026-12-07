@@ -1,7 +1,4 @@
 name: self_critique_judge_example
-chapter: 10
-section: "10.3.2 Self-critique loops"
-version: 1
 description: >
   Second pass of a two-pass judge. The judge is shown its own earlier
   reasoning and verdict and asked to check them for common failure modes

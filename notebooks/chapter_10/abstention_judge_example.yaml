@@ -1,0 +1,38 @@
+name: abstention_judge_example
+description: >
+  A factual-support judge that's allowed to abstain when the source context
+  isn't enough to verify the response, instead of guessing.
+
+variables:
+  - user_query       # the original input
+  - response         # the response being judged
+  - source_context   # source material the response should be supported by
+
+system: |
+  You are evaluating whether a response is factually supported by the
+  provided source context. Only score the response if the source
+  context is sufficient to verify its claims. If it is not sufficient,
+  do not guess.
+
+user: |
+  Input: {{user_query}}
+  Response: {{response}}
+  Source context: {{source_context}}
+
+  Instructions:
+  - If the source context is sufficient to verify the response's claims,
+    score it from 1 (unsupported) to 5 (fully supported).
+  - If the source context is missing information needed to verify a
+    specific claim, do not assign a score. Instead, abstain and
+    identify exactly what's missing.
+
+  Output strictly as JSON. "status" must be "scored" or "abstained". If you abstain, set "score" to null:
+  {
+    "status": "scored",
+    "score": 4,
+    "reason": "..."
+  }
+
+notes: >
+  Track abstentions separately from escalations. A rising abstention rate
+  usually means your pipeline isn't giving the judge the context it needs.

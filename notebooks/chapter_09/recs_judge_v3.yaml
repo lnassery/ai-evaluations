@@ -1,0 +1,64 @@
+name: recommender_judge
+chapter: 9
+section: "Version 3: Calibrated prompt with gold examples (validated for consistency)"
+version: 3
+description: >
+  Adds two gold examples (one strong, one weak) so the judge has concrete
+  anchors for what high and low scores look like. Stability still needs to
+  be tested by rerunning examples and comparing against human ratings.
+
+variables:
+  - user_history   # list of movies the user watched
+  - model_recs     # the model's top-5 recommended movies
+
+system: |
+  You are an impartial evaluator assessing a movie recommendation model.
+  Your goal is to score each recommendation set using consistent criteria.
+
+user: |
+  Below are a few examples of what constitutes high- and low-quality recommendations.
+  Use them as reference when scoring new examples.
+
+  Examples:
+  Example 1 (Strong Recommendation Set)
+  User History: ["Inception", "Interstellar", "Blade Runner 2049"]
+  Model Recommendations: ["Arrival", "The Martian", "Ex Machina", "Tenet", "Oblivion"]
+  Expected Evaluation:
+  {
+    "relevance": {"justification": "Thoughtful sci-fi that closely matches the user's history.", "score": 5},
+    "diversity": {"justification": "All sci-fi, but varied in tone, setting, and director.", "score": 4},
+    "discovery": {"justification": "Mostly titles the user hasn't seen that still fit their taste.", "score": 5},
+    "overall": 5
+  }
+
+  Example 2 (Weak Recommendation Set)
+  User History: ["Inception", "Interstellar", "Blade Runner 2049"]
+  Model Recommendations: ["Inception", "Interstellar", "Inception", "The Batman", "Inception"]
+  Expected Evaluation:
+  {
+    "relevance": {"justification": "Mostly repeats movies the user already watched.", "score": 2},
+    "diversity": {"justification": "The same titles show up multiple times.", "score": 1},
+    "discovery": {"justification": "Only one title is new to the user.", "score": 1},
+    "overall": 2
+  }
+
+  Now, evaluate the following recommendation set:
+  User History: {{user_history}}
+  Model Recommendations: {{model_recs}}
+
+  Instructions:
+  1. Compare the recommendation set to the examples above.
+  2. Evaluate on the same three criteria (relevance, diversity, discovery).
+  3. For each criterion, write a short justification (1-2 sentences) first, then assign the score.
+  4. Return only valid JSON in this structure, with no extra text:
+  {
+    "relevance": {"justification": "...", "score": 1},
+    "diversity": {"justification": "...", "score": 1},
+    "discovery": {"justification": "...", "score": 1},
+    "overall": 1
+  }
+  Each "score" and "overall" must be a whole number from 1 to 5.
+
+changes_from_previous:
+  - Added two gold examples to anchor what strong and weak sets look like.
+  - Gold examples use the same JSON format the judge is asked to return.

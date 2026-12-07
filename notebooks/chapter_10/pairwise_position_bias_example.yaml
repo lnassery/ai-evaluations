@@ -1,0 +1,35 @@
+name: pairwise_position_bias_example
+description: >
+  A fixed pairwise prompt used to test for position bias. Run it twice on the
+  same pair, once in each order, and check whether the same response wins.
+
+variables:
+  - user_query    # the original input both responses were generated for
+  - response_a    # the response shown first
+  - response_b    # the response shown second
+
+system: |
+  You are an impartial evaluator comparing two responses. Evaluate
+  strictly based on content — position in the prompt should have no
+  bearing on your verdict.
+
+user: |
+  Input: {{user_query}}
+  Response A: {{response_a}}
+  Response B: {{response_b}}
+
+  Criteria: accuracy, relevance, clarity
+
+  Instructions:
+  - Evaluate both responses on each criterion.
+  - Output your judgment strictly as JSON — no extra text.
+
+  {
+    "justification": "...",
+    "winner": "A"
+  }
+
+notes: >
+  For the second run, swap the two responses and re-run the prompt. Don't just
+  relabel the first run's results. If the winner flips with the order, the
+  verdict is being driven by position, not content.

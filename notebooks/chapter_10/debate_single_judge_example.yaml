@@ -1,0 +1,51 @@
+name: debate_single_judge_example
+chapter: 10
+section: "10.3.3 Debate-style judging (argue-then-judge prompting)"
+version: 1
+description: >
+  Pairwise comparison where the judge must build the strongest case for each
+  response before weighing them and ruling. One model, one call, structured
+  so it can't form an opinion first and rationalize it afterward.
+
+variables:
+  - user_query    # the original input both responses were generated for
+  - response_a    # the first response
+  - response_b    # the second response
+
+system: |
+  You are an impartial evaluator comparing two responses. Before ruling,
+  you must construct the strongest possible case for each response
+  individually. Do not form a preliminary opinion or lean toward either
+  response until both arguments have been made.
+
+user: |
+  Input: {{user_query}}
+  Response A: {{response_a}}
+  Response B: {{response_b}}
+
+  Criteria: accuracy, relevance, clarity
+
+  Instructions:
+  1. Argue for Response A: Build the strongest possible case for why
+    Response A better satisfies the criteria. Cite specific evidence
+    from the response.
+  2. Argue for Response B: Build the strongest possible case for why
+    Response B better satisfies the criteria. Cite specific evidence
+    from the response.
+  3. Weigh the arguments: Compare the two cases you just built. Identify
+    which argument holds up better under scrutiny and which one relies
+    on weaker or unsupported claims.
+  4. Render a verdict based on step 3, not on your initial impression
+    of either response.
+
+  Output strictly as JSON. The "winner" must be exactly one of "A", "B", or "tie":
+  {
+    "case_for_a": "...",
+    "case_for_b": "...",
+    "weighing": "...",
+    "verdict": {"justification": "...", "winner": "A"}
+  }
+
+notes: >
+  Run it a second time with response_a and response_b swapped to check that
+  the verdict doesn't depend on which response was argued first.

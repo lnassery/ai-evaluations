@@ -1,0 +1,46 @@
+name: self_critique_judge_example
+chapter: 10
+section: "10.3.2 Self-critique loops"
+version: 1
+description: >
+  Second pass of a two-pass judge. The judge is shown its own earlier
+  reasoning and verdict and asked to check them for common failure modes
+  before confirming or revising.
+
+variables:
+  - user_query           # the original input
+  - source_context       # source material the response should be grounded in
+  - response             # the response that was judged
+  - original_reasoning   # the judge's reasoning from the first pass
+  - original_verdict     # the judge's verdict from the first pass
+
+system: ""
+
+user: |
+  You previously evaluated the response below. Here is your original reasoning and verdict.
+
+  Input: {{user_query}}
+  Source context: {{source_context}}
+  Response: {{response}}
+
+  Your original reasoning: {{original_reasoning}}
+  Your original verdict: {{original_verdict}}
+
+  Before finalizing, check your own reasoning for the following issues:
+
+  - Did you favor this response because of its length or polish rather than its substance?
+  - Did you have enough source context to judge factual accuracy, or did you assume
+    correctness where you couldn't verify it?
+  - Did you apply every criterion in the rubric, and does your verdict actually follow
+    from the evidence you cited?
+
+  Return only valid JSON in this format, where "verdict_changed" is true or false:
+  {
+    "critique": "...",
+    "verdict_changed": false,
+    "final_verdict": "..."
+  }
+
+notes: >
+  Position bias can't be checked here, because the judge only saw one order.
+  Use a swapped-order rerun for that (see pairwise_position_bias.yaml).

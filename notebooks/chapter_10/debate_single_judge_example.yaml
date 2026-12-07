@@ -1,7 +1,4 @@
 name: debate_single_judge_example
-chapter: 10
-section: "10.3.3 Debate-style judging (argue-then-judge prompting)"
-version: 1
 description: >
   Pairwise comparison where the judge must build the strongest case for each
   response before weighing them and ruling. One model, one call, structured

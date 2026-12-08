@@ -2,12 +2,8 @@ name: debate_single_judge_example
 description: >
   Pairwise comparison where the judge must build the strongest case for each
   response before weighing them and ruling. One model, one call, structured
-  so it can't form an opinion first and rationalize it afterward.
-
-variables:
-  - user_query    # the original input both responses were generated for
-  - response_a    # the first response
-  - response_b    # the second response
+  so it can't form an opinion first and rationalize it afterward. Filled in
+  with the same refund question used in Chapter 9's pairwise prompt.
 
 system: |
   You are an impartial evaluator comparing two responses. Before ruling,
@@ -16,9 +12,9 @@ system: |
   response until both arguments have been made.
 
 user: |
-  Input: {{user_query}}
-  Response A: {{response_a}}
-  Response B: {{response_b}}
+  Input: I was charged twice for my subscription this month. How do I get a refund for the extra charge?
+  Response A: Sorry about the double charge! Go to Account, then Billing History, and select the duplicate charge. Choose "Request a refund" and it will be sent back to your original payment method within 5 to 7 business days. If you don't see the duplicate charge listed there, contact our support team and they can look into it for you.
+  Response B: Double charges can happen for a lot of reasons, like a bank processing delay, a payment that was retried, or having more than one account. Usually these resolve on their own, so it's a good idea to wait a few days and check your bank statement again. You can also update your payment method in Settings to help prevent this in the future.
 
   Criteria: accuracy, relevance, clarity
 
@@ -44,5 +40,8 @@ user: |
   }
 
 notes: >
-  Run it a second time with response_a and response_b swapped to check that
-  the verdict doesn't depend on which response was argued first.
+  Response B has a real case to make (it explains why double charges happen),
+  which is what makes this a useful debate sample. It just doesn't answer the
+  question that was asked. Run it a second time with Response A and Response B
+  swapped to check that the verdict doesn't depend on which response was
+  argued first.

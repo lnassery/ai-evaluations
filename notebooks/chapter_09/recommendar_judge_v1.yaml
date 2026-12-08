@@ -1,7 +1,4 @@
-name: recommender_judge
-chapter: 9
-section: "Version 1: Initial prompt (unstructured and underspecified)"
-version: 1
+name: recommender_judge_v1
 description: >
   The starting point for judging a movie recommender. This version is
   intentionally weak: no explicit criteria, no scoring scale, and no output

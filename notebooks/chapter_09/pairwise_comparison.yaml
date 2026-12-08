@@ -1,28 +1,21 @@
 name: pairwise_comparison
-chapter: 9
-section: "9.5.1 Defining the judging task"
-version: 1
 description: >
   Compares two model-generated responses to the same input on accuracy,
   relevance, and clarity, then picks an overall winner. The judge writes its
-  reasoning before each verdict.
-
-variables:
-  - task_name      # short description of what's being evaluated, e.g. "customer support answers"
-  - user_query     # the original input both responses were generated for
-  - response_a     # the first response
-  - response_b     # the second response
+  reasoning before each verdict. This file is filled in with a sample
+  customer support question and two sample responses. Swap in your own
+  input and responses to use it.
 
 system: |
-  You are an impartial evaluator assessing model-generated responses for {{task_name}}.
+  You are an impartial evaluator assessing model-generated responses for customer support answers in a streaming app.
   You do not favor either response based on length or style, only on the criteria below.
 
 user: |
   You will compare two responses to the following input:
 
-  Input: {{user_query}}
-  Response A: {{response_a}}
-  Response B: {{response_b}}
+  Input: I was charged twice for my subscription this month. How do I get a refund for the extra charge?
+  Response A: Sorry about the double charge! Go to Account, then Billing History, and select the duplicate charge. Choose "Request a refund" and it will be sent back to your original payment method within 5 to 7 business days. If you don't see the duplicate charge listed there, contact our support team and they can look into it for you.
+  Response B: Double charges can happen for a lot of reasons, like a bank processing delay, a payment that was retried, or having more than one account. Usually these resolve on their own, so it's a good idea to wait a few days and check your bank statement again. You can also update your payment method in Settings to help prevent this in the future.
 
   Evaluate both responses on each criterion below, in order:
   1. Accuracy: Is the information correct and grounded in the input?
@@ -43,5 +36,6 @@ user: |
   }
 
 notes: >
-  To check for position bias, run each comparison twice with response_a and
-  response_b swapped (see section 10.4.3 in chapter 10).
+  To check for position bias, run it a second time with Response A and
+  Response B swapped (see section 10.4.3 in chapter 10). If the winner flips
+  with the order, the verdict is being driven by position, not content.

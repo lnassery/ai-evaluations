@@ -1,14 +1,8 @@
 name: recommender_judge_v2
-chapter: 9
-section: "Version 2: Structured and calibrated prompt (improved reproducibility)"
-version: 2
 description: >
   Adds a clear role, three named criteria, a 1-5 scale, and a fixed JSON
-  output so results can be parsed and aggregated.
-
-variables:
-  - user_history   # list of movies the user watched
-  - model_recs     # the model's top-5 recommended movies
+  output so results can be parsed and aggregated. Filled in with the same
+  sample user and recommendations as versions 1 and 3.
 
 system: |
   You are an impartial evaluator assessing a movie recommendation model.
@@ -20,8 +14,8 @@ user: |
   2. Diversity: How varied the recommendations are in genre, year, or theme.
   3. Discovery: Whether the recommendations include items that are new or unexpected but still relevant.
 
-  User History: {{user_history}}
-  Model Recommendations: {{model_recs}}
+  User History: ["The Matrix", "Ex Machina", "Her", "Gattaca"]
+  Model Recommendations: ["Arrival", "Moon", "Coherence", "Annihilation", "Upgrade"]
 
   Instructions:
   - Provide a short explanation (1-2 sentences) per dimension.

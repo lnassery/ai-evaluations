@@ -1,12 +1,9 @@
 name: abstention_judge_example
 description: >
   A factual-support judge that's allowed to abstain when the source context
-  isn't enough to verify the response, instead of guessing.
-
-variables:
-  - user_query       # the original input
-  - response         # the response being judged
-  - source_context   # source material the response should be supported by
+  isn't enough to verify the response, instead of guessing. Filled in with a
+  sample where the source context says nothing about the claim being made,
+  so the right answer is to abstain.
 
 system: |
   You are evaluating whether a response is factually supported by the
@@ -15,9 +12,9 @@ system: |
   do not guess.
 
 user: |
-  Input: {{user_query}}
-  Response: {{response}}
-  Source context: {{source_context}}
+  Input: Can I download movies in 4K on the Premium plan?
+  Response: Yes, Premium members can download movies in 4K Ultra HD on any supported device, as long as the title is available in 4K.
+  Source context: Downloads are available in the iOS, Android, and Windows apps. Downloads are not available in web browsers or on Mac computers. Standard plan members can have up to 25 downloads per device at a time, and Premium plan members can have up to 100. Downloaded titles expire 7 days after you download them. To keep watching, reconnect to the internet and renew the download.
 
   Instructions:
   - If the source context is sufficient to verify the response's claims,
@@ -34,5 +31,10 @@ user: |
   }
 
 notes: >
-  Track abstentions separately from escalations. A rising abstention rate
-  usually means your pipeline isn't giving the judge the context it needs.
+  The source context covers which devices support downloads, download
+  limits, and expiration, but says nothing about video quality for
+  downloads. The response might be true, but the judge has no way to verify
+  it, so it should abstain and name what's missing (download quality by
+  plan) rather than guess. Track abstentions separately from escalations. A
+  rising abstention rate usually means your pipeline isn't giving the judge
+  the context it needs.

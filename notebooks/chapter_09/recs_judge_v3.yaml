@@ -1,15 +1,9 @@
-name: recommender_judge
-chapter: 9
-section: "Version 3: Calibrated prompt with gold examples (validated for consistency)"
-version: 3
+name: recommender_judge_v3
 description: >
   Adds two gold examples (one strong, one weak) so the judge has concrete
-  anchors for what high and low scores look like. Stability still needs to
-  be tested by rerunning examples and comparing against human ratings.
-
-variables:
-  - user_history   # list of movies the user watched
-  - model_recs     # the model's top-5 recommended movies
+  anchors for what high and low scores look like. Filled in with the same
+  sample user and recommendations as versions 1 and 2. Stability still needs
+  to be tested by rerunning examples and comparing against human ratings.
 
 system: |
   You are an impartial evaluator assessing a movie recommendation model.
@@ -43,8 +37,8 @@ user: |
   }
 
   Now, evaluate the following recommendation set:
-  User History: {{user_history}}
-  Model Recommendations: {{model_recs}}
+  User History: ["The Matrix", "Ex Machina", "Her", "Gattaca"]
+  Model Recommendations: ["Arrival", "Moon", "Coherence", "Annihilation", "Upgrade"]
 
   Instructions:
   1. Compare the recommendation set to the examples above.

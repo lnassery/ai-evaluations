@@ -1,15 +1,12 @@
-name: recommender_judge_v1
+name: recommender_judge
 chapter: 9
 section: "Version 1: Initial prompt (unstructured and underspecified)"
 version: 1
 description: >
   The starting point for judging a movie recommender. This version is
   intentionally weak: no explicit criteria, no scoring scale, and no output
-  format. It's here so you can compare it against versions 2 and 3.
-
-variables:
-  - user_history   # list of movies the user watched, e.g. ["Inception", "Interstellar"]
-  - model_recs     # list of movies the model recommended
+  format. It's filled in with the same sample user and recommendations as
+  versions 2 and 3, so you can run all three and compare the results.
 
 system: ""
 
@@ -18,8 +15,8 @@ user: |
   Given the user's viewing history and the list of recommended movies, judge how good these recommendations are.
   Explain your reasoning.
 
-  User History: {{user_history}}
-  Model Recommendations: {{model_recs}}
+  User History: ["The Matrix", "Ex Machina", "Her", "Gattaca"]
+  Model Recommendations: ["Arrival", "Moon", "Coherence", "Annihilation", "Upgrade"]
 
 changes_from_previous: "First version."
 

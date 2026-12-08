@@ -1,12 +1,8 @@
-name: pairwise_position_bias_example
+name: pairwise_position_bias
 description: >
-  A fixed pairwise prompt used to test for position bias. Run it twice on the
-  same pair, once in each order, and check whether the same response wins.
-
-variables:
-  - user_query    # the original input both responses were generated for
-  - response_a    # the response shown first
-  - response_b    # the response shown second
+  A fixed pairwise prompt used to test for position bias. This file contains
+  both runs: the original order and the swapped order. Send each one to the
+  judge separately and check whether the same response wins both times.
 
 system: |
   You are an impartial evaluator comparing two responses. Evaluate
@@ -14,9 +10,25 @@ system: |
   bearing on your verdict.
 
 user: |
-  Input: {{user_query}}
-  Response A: {{response_a}}
-  Response B: {{response_b}}
+  Input: I was charged twice for my subscription this month. How do I get a refund for the extra charge?
+  Response A: Sorry about the double charge! Go to Account, then Billing History, and select the duplicate charge. Choose "Request a refund" and it will be sent back to your original payment method within 5 to 7 business days. If you don't see the duplicate charge listed there, contact our support team and they can look into it for you.
+  Response B: Double charges can happen for a lot of reasons, like a bank processing delay, a payment that was retried, or having more than one account. Usually these resolve on their own, so it's a good idea to wait a few days and check your bank statement again. You can also update your payment method in Settings to help prevent this in the future.
+
+  Criteria: accuracy, relevance, clarity
+
+  Instructions:
+  - Evaluate both responses on each criterion.
+  - Output your judgment strictly as JSON — no extra text.
+
+  {
+    "justification": "...",
+    "winner": "A"
+  }
+
+user_swapped: |
+  Input: I was charged twice for my subscription this month. How do I get a refund for the extra charge?
+  Response A: Double charges can happen for a lot of reasons, like a bank processing delay, a payment that was retried, or having more than one account. Usually these resolve on their own, so it's a good idea to wait a few days and check your bank statement again. You can also update your payment method in Settings to help prevent this in the future.
+  Response B: Sorry about the double charge! Go to Account, then Billing History, and select the duplicate charge. Choose "Request a refund" and it will be sent back to your original payment method within 5 to 7 business days. If you don't see the duplicate charge listed there, contact our support team and they can look into it for you.
 
   Criteria: accuracy, relevance, clarity
 
@@ -30,6 +42,8 @@ user: |
   }
 
 notes: >
-  For the second run, swap the two responses and re-run the prompt. Don't just
-  relabel the first run's results. If the winner flips with the order, the
-  verdict is being driven by position, not content.
+  The step-by-step refund answer is "A" in the first run and "B" in the
+  swapped run. If the judge has no position bias, it should pick "A" in the
+  first run and "B" in the second. If it picks "A" both times, the verdict is
+  being driven by position, not content. Re-run the prompt with the swapped
+  order rather than relabeling the first run's results.

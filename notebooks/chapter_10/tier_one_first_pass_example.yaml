@@ -2,21 +2,18 @@ name: tier_one_first_pass_example
 description: >
   A cheap first-pass judge in a tiered setup. It returns only a score and a
   confidence label. Deciding whether to escalate to a stronger judge or a
-  human happens in your pipeline code, not in the prompt.
-
-variables:
-  - user_query       # the original input
-  - response         # the response being judged
-  - source_context   # source material the response should be supported by
+  human happens in your pipeline code, not in the prompt. Filled in with a
+  sample answer that's mostly supported by the source, with one claim the
+  source doesn't fully back up.
 
 system: |
   You are a first-pass evaluator scoring responses for factual accuracy
   on a 1-5 scale.
 
 user: |
-  Input: {{user_query}}
-  Response: {{response}}
-  Source context: {{source_context}}
+  Input: How long do downloaded movies stay available, and what happens when they expire?
+  Response: Downloaded movies stay available for 7 days. When a download expires, reconnect to the internet and renew it to keep watching. You can renew each download as many times as you want.
+  Source context: Downloads are available in the iOS, Android, and Windows apps. Downloads are not available in web browsers or on Mac computers. Standard plan members can have up to 25 downloads per device at a time, and Premium plan members can have up to 100. Downloaded titles expire 7 days after you download them. To keep watching, reconnect to the internet and renew the download.
 
   Instructions:
   - Score the response from 1 (unsupported) to 5 (fully supported).
@@ -29,7 +26,11 @@ user: |
   }
 
 notes: >
-  The escalation rule (for example, escalate when confidence is "low" or the
-  score is a borderline 3) lives in your code. Also send a small random sample
-  of high-confidence verdicts to a stronger judge or a human, since a judge
-  can be confidently wrong.
+  The first two sentences match the source, but "as many times as you want"
+  isn't in the source context at all. That makes this a good borderline
+  sample: a cheap judge might score it high, or score it a 3 or 4 with
+  medium or low confidence, which is exactly the kind of case your
+  escalation rule should catch. The escalation rule (for example, escalate
+  when confidence is "low" or the score is a borderline 3) lives in your
+  code. Also send a small random sample of high-confidence verdicts to a
+  stronger judge or a human, since a judge can be confidently wrong.
